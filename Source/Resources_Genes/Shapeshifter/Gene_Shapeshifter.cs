@@ -390,6 +390,7 @@ namespace WVC_XenotypesAndGenes
 				{
 					if (XaG_GeneUtility.TryRemoveAllConflicts(pawn, geneDef, new() { def }))
 					{
+						// To-Do: Check this shit. TryAddOrRemoveGene is obsolete?
 						pawn.TryAddOrRemoveGene(this, null, geneDef, xenotypeHolder.inheritable);
 					}
 				}

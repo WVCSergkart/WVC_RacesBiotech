@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ScenarioDef ParentName="ScenarioBase" WVC_EasyPatch="WVC_XaG_UniqueXenotypesScenarioDefs_Hook">
+	<defName>WVC_Hybridization</defName>
+	<!-- <label>The Mechalike</label> -->
+	<label>Hybrid</label>
+	<description>TEXT
+
+&lt;color=#f5ffa2&gt;Gameplay Effects:&lt;/color&gt;\n- TEXT
+
+&lt;color=#999999&gt;This scenario is a mini-mod that makes changes after it's launched. These changes are permanent for the session in which the scenario was launched.&lt;/color&gt;
+
+&lt;color=#f5ffa2&gt;Difficulty:&lt;/color&gt; The difficulty directly depends on the chosen xenotype.</description>
+	<scenario>
+	  <!-- <summary>One pawn with no supplies. &lt;color=#a1ff95&gt;Easy&lt;/color&gt; difficulty.</summary> -->
+	  <summary>One pawn with no supplies. &lt;color=#fff695&gt;Advanced&lt;/color&gt; scenario.</summary>
+	  <playerFaction>
+		<def>PlayerFaction</def>
+		<factionDef>PlayerColony</factionDef>
+	  </playerFaction>
+	  <parts>
+
+		<!-- Config pages -->
+		<li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+		  <def>ConfigPage_ConfigureStartingPawns</def>
+		  <pawnCount>1</pawnCount>
+		  <pawnChoiceCount>8</pawnChoiceCount>
+		  <!-- <visible>false</visible> -->
+		</li>
+
+		<!-- Player pawns modifiers -->
+		<li Class="ScenPart_ForcedHediff">
+		  <def>ForcedHediff</def>
+		  <context>PlayerStarter</context>
+		  <chance>0.5</chance>
+		  <hediff>CryptosleepSickness</hediff>
+		  <hideOffMap>true</hideOffMap>
+		  <severityRange>1~1</severityRange>
+		</li>
+
+		<!-- Forced xenotypes -->
+		<li Class="WVC_XenotypesAndGenes.ScenPart_PawnModifier_HybridXenotype">
+		  <def>WVC_XaG_Starting</def>
+		  <!-- test combo -->
+		  <!-- To-Do: Remove it -->
+		  <!-- <xenotypeDef MayRequire="vanillaracesexpanded.insector">VRE_Insector</xenotypeDef> -->
+		  <context>All</context>
+		</li>
+
+		<!-- player modifiers -->
+		<!-- <li Class="WVC_XenotypesAndGenes.ScenPart_PawnModifier_XenotypesAndGenes"> -->
+		  <!-- <def>WVC_XaG_Starting</def> -->
+		  <!-- <nullifyBackstory>true</nullifyBackstory> -->
+		  <!-- <context>PlayerStarter</context> -->
+		<!-- </li> -->
+
+		<!-- Player starting stuff spawn method-->
+		<li Class="ScenPart_PlayerPawnsArriveMethod">
+		  <def>PlayerPawnsArriveMethod</def>
+		  <visible>false</visible>
+		  <method>DropPods</method>
+		</li>
+
+		<!-- Game start dialog -->
+		<li Class="ScenPart_GameStartDialog">
+		  <def>GameStartDialog</def>
+		  <text>TEXT</text>
+		  <closeSound>GameStartSting</closeSound>
+		</li>
+
+		<!-- Player pawns start with no possessions eg. extra drugs. -->
+		<li Class="ScenPart_NoPossessions">
+		  <def>NoPossessions</def>
+		</li>
+
+		<!-- Starting research -->
+		<!-- <li Class="ScenPart_StartingResearch"> -->
+		  <!-- <def>StartingResearch</def> -->
+		  <!-- <project>MicroelectronicsBasics</project> -->
+		<!-- </li> -->
+		<!-- <li Class="ScenPart_StartingResearch"> -->
+		  <!-- <def>StartingResearch</def> -->
+		  <!-- <project>BasicMechtech</project> -->
+		<!-- </li> -->
+		<!-- <li Class="ScenPart_StartingResearch"> -->
+		  <!-- <def>StartingResearch</def> -->
+		  <!-- <project>Batteries</project> -->
+		<!-- </li> -->
+
+	  </parts>
+	</scenario>
+  </ScenarioDef>
+
+</Defs>

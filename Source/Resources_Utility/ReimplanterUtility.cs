@@ -188,21 +188,32 @@ namespace WVC_XenotypesAndGenes
 
 		public static void FixXenotypeFlag(Pawn pawn)
 		{
-			if (ModsUtility.GameNotStarted() || pawn.genes.UniqueXenotype && ListsUtility.GetCustomXenotypesList().Any(xenos => xenos.name == pawn.genes.xenotypeName))
+			try
 			{
-				return;
-			}
-			if (pawn.genes.Xenotype.genes.NullOrEmpty() || !XaG_GeneUtility.GenesIsMatch(pawn.genes.GenesListForReading, pawn.genes.Xenotype.genes, PreferredXenotypesUtility.ReqMatch))
-			{
-				XenotypeDef xenotypeDef = UnknownXenotypeDef(pawn.genes.GenesListForReading, PreferredXenotypesUtility.ReqMatch);
-				if (xenotypeDef != null && xenotypeDef != XenotypeDefOf.Baseliner)
+				if (ModsUtility.GameNotStarted() || pawn.genes.UniqueXenotype && ListsUtility.GetCustomXenotypesList().Any(xenos => xenos.name == pawn.genes.xenotypeName))
 				{
-					SetXenotypeDirect(null, pawn, xenotypeDef);
-					if (ModsUtility.DevTools)
+					return;
+				}
+				if (pawn.genes.Xenotype.genes.NullOrEmpty() || !XaG_GeneUtility.GenesIsMatch(pawn.genes.GenesListForReading, pawn.genes.Xenotype.genes, PreferredXenotypesUtility.ReqMatch))
+				{
+					XenotypeDef xenotypeDef = UnknownXenotypeDef(pawn.genes.GenesListForReading, PreferredXenotypesUtility.ReqMatch);
+					if (xenotypeDef != null && xenotypeDef != XenotypeDefOf.Baseliner)
 					{
-						Log.Warning($"Fixed xenotype flag for pawn: {pawn.Name?.ToStringSafe()}");
+						SetXenotypeDirect(null, pawn, xenotypeDef);
+						if (ModsUtility.DevTools)
+						{
+							Log.Warning($"Fixed xenotype flag for pawn: {pawn.Name?.ToStringSafe()}");
+						}
 					}
 				}
+			}
+			catch
+			{
+				// Silent catcher
+				//if (ModsUtility.DevTools)
+				//{
+				//	Log.Error("Failed xenoty");
+				//}
 			}
 		}
 

@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using Verse;
+﻿using Verse;
 
 namespace WVC_XenotypesAndGenes
 {
@@ -68,26 +67,6 @@ namespace WVC_XenotypesAndGenes
 		public override void TickInterval(int delta)
 		{
 
-		}
-
-	}
-
-	// =====================================
-
-	public class Gene_Duplicator_DeathChain : Gene_DuplicatorSubGene
-	{
-
-		public override void Notify_PawnDied(DamageInfo? dinfo, Hediff culprit = null)
-		{
-			if (!Active || Duplicator == null)
-			{
-				return;
-			}
-			Duplicator.Notify_GenesRecache(null);
-			foreach (Pawn dupe in Duplicator.PawnDuplicates_WithSource.ToList())
-			{
-				dupe.Kill();
-			}
 		}
 
 	}
