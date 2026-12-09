@@ -369,6 +369,35 @@ namespace WVC_XenotypesAndGenes
 			}
 		}
 
+		public static void AddGenesToCollection(Pawn p, List<GeneDef> chimeraGeneDefs, bool clearGenes = false)
+		{
+			if (p.genes == null)
+			{
+				return;
+			}
+			foreach (Gene gene in p.genes.GenesListForReading)
+			{
+				switch (gene)
+				{
+					case Gene_Chimera gene_Chimera:
+						AddGenesToCollection(p, gene_Chimera, chimeraGeneDefs, clearGenes);
+						return;
+					case Gene_Shapeshifter gene_Shapeshifter:
+						AddGenesToCollection(p, gene_Shapeshifter, chimeraGeneDefs, clearGenes);
+						return;
+				}
+			}
+		}
+
+		private static void AddGenesToCollection(Pawn p, Gene_Shapeshifter targetGene, List<GeneDef> chimeraGeneDefs, bool clearGenes)
+		{
+			foreach (GeneDef geneDef in chimeraGeneDefs)
+			{
+				targetGene.UnlockGeneDef(geneDef);
+				p.TryAddGeneIfNone(geneDef, true);
+			}
+		}
+
 		public static void AddGenesToChimera(Pawn p, List<GeneDef> chimeraGeneDefs, bool clearGenes = false)
 		{
 			Gene_Chimera chimera = p.genes?.GetFirstGeneOfType<Gene_Chimera>();
@@ -376,6 +405,13 @@ namespace WVC_XenotypesAndGenes
 			{
 				return;
 			}
+			AddGenesToCollection(p, chimera, chimeraGeneDefs, clearGenes);
+			//chimera.UpdateMetabolism();
+			//ReimplanterUtility.PostImplantDebug(p);
+		}
+
+		private static void AddGenesToCollection(Pawn p, Gene_Chimera chimera, List<GeneDef> chimeraGeneDefs, bool clearGenes)
+		{
 			if (clearGenes)
 			{
 				chimera.Debug_ClearAllGenes();
@@ -387,8 +423,6 @@ namespace WVC_XenotypesAndGenes
 					p.TryAddGeneIfNone(geneDef, true);
 				}
 			}
-			//chimera.UpdateMetabolism();
-			//ReimplanterUtility.PostImplantDebug(p);
 		}
 
 		[Obsolete]

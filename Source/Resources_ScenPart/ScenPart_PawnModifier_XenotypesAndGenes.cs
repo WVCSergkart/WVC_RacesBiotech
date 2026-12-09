@@ -267,7 +267,7 @@ namespace WVC_XenotypesAndGenes
 				GetGenesSetPerXenotype(p.genes.Xenotype, out GeneralHolder genesHolder);
 				if (genesHolder != null && genesHolder.genes != null)
 				{
-					XaG_GeneUtility.AddGenesToChimera(p, genesHolder.genes, true);
+					XaG_GeneUtility.AddGenesToCollection(p, genesHolder.genes, true);
 					return;
 				}
 			}
@@ -276,13 +276,13 @@ namespace WVC_XenotypesAndGenes
 				GetGenesSetPerBiome(Find.World.grid[Find.GameInitData.startingTile].PrimaryBiome, out GeneralHolder genesHolder);
 				if (genesHolder != null && genesHolder.genes != null)
 				{
-					XaG_GeneUtility.AddGenesToChimera(p, genesHolder.genes, true);
+					XaG_GeneUtility.AddGenesToCollection(p, genesHolder.genes, true);
 					return;
 				}
 			}
 			if (!chimeraGeneDefs.NullOrEmpty())
 			{
-				XaG_GeneUtility.AddGenesToChimera(p, chimeraGeneDefs, true);
+				XaG_GeneUtility.AddGenesToCollection(p, chimeraGeneDefs, true);
 			}
 		}
 
