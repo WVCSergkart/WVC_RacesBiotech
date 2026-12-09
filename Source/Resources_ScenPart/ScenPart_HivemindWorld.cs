@@ -18,18 +18,18 @@ namespace WVC_XenotypesAndGenes
 		//public MemeDef memeDef;
 		public List<GeneSetPreset> hivemindPresets;
 
-		public override List<XenotypeHolder> Xenotypes
-		{
-			get
-			{
-				if (cachedHolder == null)
-				{
-					//cachedHolder = ListsUtility.GetAllXenotypesHolders().Where((xeno) => xeno.genes.Any((gene) => HivemindUtility.IsHivemindGeneDef(gene) && !gene.IsGeneDefOfType<IGeneNonSync>())).ToList();
-					cachedHolder = xenotypeDefs.ConvertToHolder();
-				}
-				return cachedHolder;
-			}
-		}
+		//public override List<XenotypeHolder> Xenotypes
+		//{
+		//	get
+		//	{
+		//		if (cachedHolder == null)
+		//		{
+		//			//cachedHolder = ListsUtility.GetAllXenotypesHolders().Where((xeno) => xeno.genes.Any((gene) => HivemindUtility.IsHivemindGeneDef(gene) && !gene.IsGeneDefOfType<IGeneNonSync>())).ToList();
+		//			cachedHolder = xenotypeDefs.ConvertToHolder();
+		//		}
+		//		return cachedHolder;
+		//	}
+		//}
 
 		protected override void ModifyPawnPostGenerate(Pawn pawn, bool redressed)
 		{

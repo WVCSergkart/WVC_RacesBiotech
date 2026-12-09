@@ -75,7 +75,7 @@ namespace WVC_XenotypesAndGenes
 			catch (Exception arg)
 			{
 				Log.Error($"Failed share food for hivemind. On phase: {phase}. Reason: " + arg.Message);
-				delayBeforeSync = 60000;
+				delayBeforeSync = Find.TickManager.TicksGame + 60000;
 			}
 		}
 

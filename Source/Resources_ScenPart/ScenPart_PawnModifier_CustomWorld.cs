@@ -112,7 +112,7 @@ namespace WVC_XenotypesAndGenes
 		public List<string> xenotypeDefs;
 		public BiomeDef biomeDef;
 
-		public List<XenotypeDef> cachedXenotypeDefs;
+		protected List<XenotypeDef> cachedXenotypeDefs;
 		public virtual List<XenotypeDef> XenotypeDefs
 		{
 			get
@@ -125,7 +125,7 @@ namespace WVC_XenotypesAndGenes
 			}
 		}
 
-		public List<SubXenotypeDef> cachedSubXenotypeDefs;
+		protected List<SubXenotypeDef> cachedSubXenotypeDefs;
 		public virtual List<SubXenotypeDef> SubXenotypeDefs
 		{
 			get
@@ -138,7 +138,7 @@ namespace WVC_XenotypesAndGenes
 			}
 		}
 
-		public List<XenotypeHolder> cachedHolder;
+		protected List<XenotypeHolder> cachedHolder;
 		public virtual List<XenotypeHolder> Xenotypes
 		{
 			get
@@ -243,36 +243,42 @@ namespace WVC_XenotypesAndGenes
 
 		public static bool TrySetupCustomWorldXenotype(Pawn pawn, List<XenotypeHolder> xenotypeDefs)
 		{
+			string phase = "init";
 			try
 			{
 				if (xenotypeDefs == null || !pawn.IsHuman())
 				{
 					return false;
 				}
+				phase = "check pawn xenotype";
 				XenotypeHolder xenotype = xenotypeDefs.RandomElement();
 				if (!xenotype.CustomXenotype && pawn.genes.Xenotype == xenotype.xenotypeDef)
 				{
 					return false;
 				}
+				phase = "check game start";
 				if (ModsUtility.GameNotStarted())
 				{
 					SetXenotype(pawn, xenotype);
 					return false;
 				}
+				phase = "check quest status";
 				bool baseliner = pawn.genes.Xenotype == XenotypeDefOf.Baseliner;
 				if ((pawn.IsQuestReward() || pawn.IsQuestLodger()) && !baseliner)
 				{
 					return false;
 				}
+				phase = "check faction status";
 				if (xenotype.inheritable && !AnyFactionContains(pawn.genes.Xenotype))
 				{
 					return false;
 				}
+				phase = "set xenotype";
 				SetXenotype(pawn, xenotype);
 			}
 			catch (Exception arg)
 			{
-				Log.Error("Failed set xenotype for pawn: " + pawn.Name + ". Reason: " + arg);
+				Log.Error($"Failed set xenotype for pawn: {pawn.Name}. On phase: {phase}. Reason: " + arg);
 				return false;
 			}
 			return true;

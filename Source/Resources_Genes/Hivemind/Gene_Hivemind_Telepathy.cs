@@ -73,7 +73,7 @@ namespace WVC_XenotypesAndGenes
 			catch (Exception arg)
 			{
 				Log.Error($"Failed hivemind interaction. Reason: {arg.Message}");
-				tickBeforeNextRandomHivemindInteraction = 60000;
+				tickBeforeNextRandomHivemindInteraction = Find.TickManager.TicksGame + 60000;
 			}
 		}
 

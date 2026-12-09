@@ -17,13 +17,9 @@ namespace WVC_XenotypesAndGenes
 					{
 						cachedRegenRate = HivemindUtility.nonPlayerHivemindSize;
 					}
-					else if (pawn.InHivemind())
-					{
-						cachedRegenRate = (int)(Hivemind.Count * 4 * PsyFactor);
-					}
 					else
 					{
-						cachedRegenRate = 0;
+						cachedRegenRate = pawn.InHivemind() ? (int)(Hivemind.Count * 4 * PsyFactor) : 0;
 					}
 				}
 				return cachedRegenRate.Value;
