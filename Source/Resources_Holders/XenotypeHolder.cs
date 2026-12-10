@@ -151,11 +151,11 @@ namespace WVC_XenotypesAndGenes
 				{
 					if (name.NullOrEmpty())
 					{
-						cachedLabel = XenotypeDef_Safe.label;
+						cachedLabel = XenotypeDef_Safe.label.UncapitalizeFirst();
 					}
 					else
 					{
-						cachedLabel = name;
+						cachedLabel = name.UncapitalizeFirst();
 					}
 				}
 				return cachedLabel;
