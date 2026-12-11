@@ -255,7 +255,7 @@ namespace WVC_XenotypesAndGenes
 			}
 		}
 
-		private void TickHoldedPawns()
+		protected virtual void TickHoldedPawns()
 		{
 			foreach (PawnContainerHolder container in Containers)
 			{

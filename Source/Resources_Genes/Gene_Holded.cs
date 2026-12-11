@@ -78,6 +78,10 @@ namespace WVC_XenotypesAndGenes
 			allHumanlikeSpawned.Shuffle();
 			foreach (Pawn target in allHumanlikeSpawned)
 			{
+				if (target == pawn)
+				{
+					continue;
+				}
 				if (target.HomeFaction != Faction.OfPlayer)
 				{
 					continue;

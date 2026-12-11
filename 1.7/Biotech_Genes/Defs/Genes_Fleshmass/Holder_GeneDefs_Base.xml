@@ -39,6 +39,9 @@
 		<li><symbol>holder</symbol></li>
 	  </prefixSymbols>
 	</symbolPack>
+	<exclusionTags>
+	  <li>WVC_Holder</li>
+	</exclusionTags>
 	<modExtensions>
 		<li Class="WVC_XenotypesAndGenes.GeneExtension_Giver">
 			<hediffDefName MayRequire="oskarpotocki.vanillafactionsexpanded.core">WVC_GeneHolder</hediffDefName>

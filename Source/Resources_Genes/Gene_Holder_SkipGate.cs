@@ -24,6 +24,11 @@ namespace WVC_XenotypesAndGenes
 
 		public override List<PawnContainerHolder> Containers => GameComponent.HolderContainers;
 
+		protected override void TickHoldedPawns()
+		{
+
+		}
+
 		public void Notify_Charging(float chargePerTick, int tick, float factor)
 		{
 			foreach (PawnContainerHolder pawnContainer in Containers)

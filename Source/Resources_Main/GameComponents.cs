@@ -198,8 +198,8 @@ namespace WVC_XenotypesAndGenes
 			{
 				return;
 			}
-			XaG_General();
 			ResetCounter(new(40000, 70000));
+			XaG_General();
 		}
 
 		private int nextRecache = 33;
@@ -212,6 +212,21 @@ namespace WVC_XenotypesAndGenes
 			StaticCollectionsClass.UpdateStaticCollection();
 			TryReincarnate();
 			TrySummon();
+			try
+			{
+				if (holder_Containers != null)
+				{
+					// Super slow tick for skip holder
+					foreach (PawnContainerHolder container in HolderContainers)
+					{
+						container.DoTick(50);
+					}
+				}
+			}
+			catch
+			{
+				// Silent fail
+			}
 		}
 
 		private void TrySummon()

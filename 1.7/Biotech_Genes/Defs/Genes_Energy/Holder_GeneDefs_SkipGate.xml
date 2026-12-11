@@ -12,6 +12,9 @@
 	<customEffectDescriptions>
 		<li MayRequire="ludeon.rimworld.odyssey">&lt;color=#ff8585&gt;Mechhive dependant.&lt;/color&gt;</li>
 	</customEffectDescriptions>
+	<!-- <exclusionTags Inherit="False"> -->
+	  <!-- <li>WVC_Holder</li> -->
+	<!-- </exclusionTags>  -->
 	<modExtensions>
 		<li Class="WVC_XenotypesAndGenes.GeneExtension_Giver">
 			<jobDef>WVC_Holder_HoldMe</jobDef>
